@@ -80,6 +80,22 @@ kbd{font:600 12px Barlow,sans-serif;border:1px solid var(--line);border-bottom-w
 .foot{color:var(--mute);font-size:13px;margin-top:14px}
 .foot a{color:var(--mute)}
 #err{color:var(--dire)}
+.topb{display:flex;gap:8px}
+#help{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+#tut{max-width:560px;width:calc(100% - 32px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+#tut::backdrop{background:rgba(0,0,0,.6)}
+.tut-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tut-h h2{font:700 24px "Barlow Condensed",sans-serif;margin:0}
+.tut-x{min-height:32px;padding:2px 10px}
+.tut-l{margin:12px 0 0;padding:0;list-style:none;counter-reset:t;display:grid;gap:12px}
+.tut-l li{counter-increment:t;display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 10px}
+.tut-l li::before{content:counter(t);grid-row:1/3;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#16130a;font:700 15px "Barlow Condensed",sans-serif;display:flex;align-items:center;justify-content:center}
+.tut-l b{font-weight:600}
+.tut-l span{color:var(--mute);font-size:14px}
+.tut-l em{font-style:normal;font-weight:600}
+.t-en{color:var(--dire)}.t-al{color:var(--rad)}.t-go{color:var(--gold)}
+.tut-d{color:var(--mute);font-size:13px;margin:14px 0;padding-top:10px;border-top:1px solid var(--line)}
+.tut-ok{width:100%;background:var(--gold);color:#16130a;border-color:var(--gold)}
 .b-me{color:var(--gold)}
 .me-h{font:600 12px Barlow,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin:2px 0 -2px}
 .it.mine{border-color:var(--gold);background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 16%,#13181b),#13181b 60%)}
@@ -207,7 +223,7 @@ button:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-o
       <h1>PickCerto <span style="font-family:inherit;font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0">· do draft à build, tudo pra sua partida</span></h1>
       <div class="sub" id="meta">Carregando dados…</div>
     </div>
-    <button id="clear" type="button">Limpar draft</button>
+    <div class="topb"><button id="help" type="button">Como usar</button><button id="clear" type="button">Limpar draft</button></div>
   </div>
 
   <div class="grid">
@@ -255,6 +271,19 @@ button:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-o
     </div>
   </div>
 </div>
+
+<dialog id="tut" aria-labelledby="tut-t">
+  <div class="tut-h"><h2 id="tut-t">Como usar o PickCerto</h2><button type="button" class="tut-x" data-tut-x aria-label="Fechar">✕</button></div>
+  <ol class="tut-l">
+    <li><b>Escolha sua posição</b><span>No topo da lista: Carry, Mid, Offlane, Sup 4 ou Sup 5. As sugestões são só para ela.</span></li>
+    <li><b>Marque os heróis do draft</b><span>Digite o nome (aceita apelidos como am, wd, cm) e use os botões <em class="t-en">Inimigo</em>, <em class="t-al">Aliado</em> ou <em>Ban</em>. No teclado: <kbd>Enter</kbd> inimigo, <kbd>Shift</kbd>+<kbd>Enter</kbd> aliado, <kbd>Ctrl</kbd>+<kbd>Enter</kbd> ban.</span></li>
+    <li><b>Veja os melhores picks</b><span>A lista se atualiza a cada herói marcado. O número grande é a nota; embaixo vêm a chance de vitória, contra quem ele vai bem ou mal, com quem combina, a lane e quem pode te counterar ("Cuidado com").</span></li>
+    <li><b>Abra a build</b><span>Clique em <em class="t-go">Build</em> no herói: itens contra este draft, itens iniciais, core, situacionais, neutros, skills e talentos.</span></li>
+    <li><b>Já pegou seu herói?</b><span>Busque ele e clique em <em class="t-go">Meu</em>. Ele fica fixo no topo com a build aberta, mesmo que não esteja entre as sugestões.</span></li>
+  </ol>
+  <p class="tut-d">Dicas: clique no nome de um herói marcado para tirar ele; clique em "pos" para trocar a posição dele. "Limpar draft" começa de novo. Os dados são do Dota2ProTracker (7000+ MMR) e se atualizam a cada patch.</p>
+  <button type="button" class="tut-ok" data-tut-x>Entendi</button>
+</dialog>
 
 <script>
 {
@@ -546,6 +575,12 @@ document.addEventListener('click',e=>{
   const bb=e.target.closest('[data-b]');if(bb){const k=bb.dataset.b;st.open=st.open===k?null:k;render();return}
   const s=e.target.closest('.seg button');if(s){const p=s.dataset.p;st.pos=p;try{localStorage.setItem('d2s_pos',JSON.stringify(st.pos))}catch(e){}syncSeg();render();$('#q').focus()}
 });
+const tut=$('#tut');
+const openTut=()=>{try{tut.showModal()}catch(e){tut.setAttribute('open','')}};
+$('#help').addEventListener('click',openTut);
+tut.addEventListener('click',e=>{if(e.target.closest('[data-tut-x]')||e.target===tut){tut.close();try{localStorage.setItem('pc_tut','1')}catch(_){}$('#q').focus()}});
+tut.addEventListener('close',()=>{try{localStorage.setItem('pc_tut','1')}catch(_){}});
+try{if(!localStorage.getItem('pc_tut'))setTimeout(openTut,300)}catch(e){}
 $('#clear').addEventListener('click',()=>{st.en=[];st.al=[];st.ban=[];st.me=null;st.meOpen=null;st.open=null;st.ps={};$('#q').value='';render();$('#q').focus()});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}});
 }
