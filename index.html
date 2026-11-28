@@ -99,7 +99,8 @@ kbd{font:600 12px Barlow,sans-serif;border:1px solid var(--line);border-bottom-w
 .calc.keys{margin-top:10px}
 .calc.keys ul{margin-top:6px}
 .topb{display:flex;gap:8px}
-#help{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+.topb button:hover{border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+.topb button.on{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
 #tut,#rep{max-width:560px;width:calc(100% - 32px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px 20px;outline:none}
 #tut::backdrop,#rep::backdrop{background:rgba(0,0,0,.6)}
 .tut-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -120,7 +121,6 @@ kbd{font:600 12px Barlow,sans-serif;border:1px solid var(--line);border-bottom-w
 .rep-b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .rep-gh{color:var(--gold);font-size:13.5px;font-weight:600;text-decoration:none;padding:8px 6px}
 .rep-n{font-size:12.5px;color:var(--mute);margin:10px 0 0}
-#bug{color:var(--mute)}
 .tut-ok{width:100%;background:var(--gold);color:#16130a;border-color:var(--gold)}
 .b-me{color:var(--gold)}
 .me-h{font:600 12px Barlow,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin:2px 0 -2px}
@@ -660,6 +660,7 @@ $('#rep-copy').addEventListener('click',async()=>{const b=$('#rep-copy');const t
 const tut=$('#tut');
 const openTut=()=>{try{tut.showModal()}catch(e){tut.setAttribute('open','')}};
 $('#help').addEventListener('click',openTut);
+document.querySelectorAll('.topb button').forEach(b=>b.addEventListener('click',()=>document.querySelectorAll('.topb button').forEach(x=>x.classList.toggle('on',x===b))));
 tut.addEventListener('click',e=>{if(e.target.closest('[data-tut-x]')||e.target===tut){tut.close();try{localStorage.setItem('pc_tut','1')}catch(_){}$('#q').focus()}});
 tut.addEventListener('close',()=>{try{localStorage.setItem('pc_tut','1')}catch(_){}});
 try{if(!localStorage.getItem('pc_tut'))setTimeout(openTut,300)}catch(e){}
