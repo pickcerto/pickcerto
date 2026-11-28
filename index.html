@@ -80,6 +80,12 @@ kbd{font:600 12px Barlow,sans-serif;border:1px solid var(--line);border-bottom-w
 .foot{color:var(--mute);font-size:13px;margin-top:14px}
 .foot a{color:var(--mute)}
 #err{color:var(--dire)}
+.ric{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px;margin-right:5px}
+.seg button{display:inline-flex;align-items:center}
+.seg button[aria-pressed=true] .ric{filter:drop-shadow(0 0 1px rgba(0,0,0,.7))}
+.pos .ric{width:14px;height:14px;margin-right:4px}
+.chip .pb{display:inline-flex;align-items:center}
+.chip .pb .ric{width:14px;height:14px;margin-right:4px}
 .start{display:grid;gap:8px;justify-items:start;padding:22px 18px;border:1px dashed var(--line);border-radius:10px;background:#0a0d0f}
 .start b{font:700 19px "Barlow Condensed",sans-serif}
 .start span{color:var(--mute);font-size:14px}
@@ -284,11 +290,11 @@ button:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-o
       <div class="row-ctl">
         <h2 id="rtitle">Melhores picks agora</h2>
         <div class="segw"><span class="segl">Sua posição</span><div class="seg" role="group" aria-label="Sua posição">
-          <button type="button" data-p="1" aria-pressed="false">Carry</button>
-          <button type="button" data-p="2" aria-pressed="false">Mid</button>
-          <button type="button" data-p="3" aria-pressed="false">Offlane</button>
-          <button type="button" data-p="4" aria-pressed="false">Sup 4</button>
-          <button type="button" data-p="5" aria-pressed="true">Sup 5</button>
+          <button type="button" data-p="1" aria-pressed="false"><svg class="ric" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 1.6 14.4 1.6 14.2 4.4 7 11.6 4.4 9 11.6 1.8Z" fill="#6b7fe0"/><path d="M3.2 8.6 7.4 12.8" stroke="#6b7fe0" stroke-width="1.7" stroke-linecap="round"/><path d="M2 14 4.4 11.6" stroke="#4b5bb0" stroke-width="2.2" stroke-linecap="round"/></svg>Carry</button>
+          <button type="button" data-p="2" aria-pressed="false"><svg class="ric" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5Q13.5 2.5 13.5 13.5" fill="none" stroke="#3aa6b0" stroke-width="1.7"/><path d="M2.5 2.5 13.5 13.5" stroke="#3aa6b0" stroke-width=".9"/><path d="M4 12 11.8 4.2M11.8 4.2 9 4.4M11.8 4.2 11.6 7" fill="none" stroke="#3aa6b0" stroke-width="1.4" stroke-linecap="round"/></svg>Mid</button>
+          <button type="button" data-p="3" aria-pressed="false"><svg class="ric" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 14.2 3.4V8c0 3.6-3.1 6-6.2 7C4.9 14 1.8 11.6 1.8 8V3.4Z" fill="#e08a1e"/><path d="M8.9 3.6 5.9 8.6H8L7.1 12.4 10.3 7.2H8.2Z" fill="#2a1a05"/></svg>Offlane</button>
+          <button type="button" data-p="4" aria-pressed="false"><svg class="ric" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.4 1.2c2.1 2.4 3.2 4.3 2.2 6.5-.6 1.4-1.8 2-2.7 2-1.6 0-2.6-1.2-2.5-2.7.1-1.4 1.3-2.1 1.5-3.5.6.8.8 1.4.8 2.2.8-1 1-2.6.7-4.5Z" fill="#e0483a"/><path d="M1.2 10.8H5l4.1 1.3 4.8-1.7c.9-.3 1.4.9.5 1.4l-4.8 2.6-5.6-.6H1.2Z" fill="#b8c0c4"/></svg>Support</button>
+          <button type="button" data-p="5" aria-pressed="true"><svg class="ric" viewBox="0 0 16 16" aria-hidden="true"><path d="M7.6 1.4 8.3 3.7 10.6 4.4 8.3 5.1 7.6 7.4 6.9 5.1 4.6 4.4 6.9 3.7Z" fill="#3ec98a"/><circle cx="12" cy="2.6" r="1.1" fill="#3ec98a"/><circle cx="11.8" cy="7.4" r=".8" fill="#3ec98a"/><path d="M1.2 10.8H5l4.1 1.3 4.8-1.7c.9-.3 1.4.9.5 1.4l-4.8 2.6-5.6-.6H1.2Z" fill="#b8c0c4"/></svg>Hard Support</button>
         </div></div>
       </div>
       <div id="wc"></div>
@@ -329,7 +335,7 @@ button:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-o
 <dialog id="tut" aria-labelledby="tut-t">
   <div class="tut-h"><h2 id="tut-t">Como usar o PickCerto</h2><button type="button" class="tut-x" data-tut-x aria-label="Fechar">✕</button></div>
   <ol class="tut-l">
-    <li><b>Escolha sua posição</b><span>No topo da lista: Carry, Mid, Offlane, Sup 4 ou Sup 5. As sugestões são só para ela.</span></li>
+    <li><b>Escolha sua posição</b><span>No topo da lista: Carry, Mid, Offlane, Support ou Hard Support. As sugestões são só para ela.</span></li>
     <li><b>Marque os heróis do draft</b><span>Digite o nome (aceita apelidos como am, wd, cm) e use os botões <em class="t-en">Inimigo</em>, <em class="t-al">Aliado</em> ou <em>Ban</em>. No teclado: <kbd>Enter</kbd> inimigo, <kbd>Shift</kbd>+<kbd>Enter</kbd> aliado, <kbd>Ctrl</kbd>+<kbd>Enter</kbd> ban.</span></li>
     <li><b>Veja os melhores picks</b><span>A lista se atualiza a cada herói marcado. O número grande é a nota; embaixo vêm a chance de vitória, contra quem ele vai bem ou mal, com quem combina, a lane e quem pode te counterar ("Cuidado com").</span></li>
     <li><b>Abra a build</b><span>Clique em <em class="t-go">Build</em> no herói: itens contra este draft, itens iniciais, core, situacionais, neutros, skills e talentos.</span></li>
@@ -398,7 +404,7 @@ function chips(side,cls){
   const a=st[side];
   $('#'+side).innerHTML=a.length?a.map(n=>side==='ban'
     ?`<span class="chip ${cls}" data-rm="${esc(n)}" title="Remover">${pic(n,'s')}${esc(n)}</span>`
-    :`<span class="chip ${cls}"><span data-rm="${esc(n)}" title="Remover" class="hrow" style="gap:6px">${pic(n,'s')}${esc(n)}</span><button class="pb" data-cy="${esc(n)}" title="Trocar posição">pos ${st.ps[n]}</button></span>`).join('')
+    :`<span class="chip ${cls}"><span data-rm="${esc(n)}" title="Remover" class="hrow" style="gap:6px">${pic(n,'s')}${esc(n)}</span><button class="pb" data-cy="${esc(n)}" title="Trocar posição">${rtag(st.ps[n])}</button></span>`).join('')
     :`<div class="empty">${side==='en'?'Nenhum inimigo ainda. A lista mostra os mais fortes do meta.':side==='al'?'Nenhum aliado ainda.':'Opcional.'}</div>`;
 }
 const sg=v=>(v>=0?'+':'')+v.toFixed(1);
@@ -417,6 +423,10 @@ function contrib(x){
   return{v:base*LANEW+LANEB*shr(x.l,x.m),lane:true};
 }
 const PN=['','pos 1','pos 2','pos 3','pos 4','pos 5'];
+const RN=['','Carry','Mid','Offlane','Support','Hard Support'];const RI=['','<path d="M13.6 1.6 14.4 1.6 14.2 4.4 7 11.6 4.4 9 11.6 1.8Z" fill="#6b7fe0"/><path d="M3.2 8.6 7.4 12.8" stroke="#6b7fe0" stroke-width="1.7" stroke-linecap="round"/><path d="M2 14 4.4 11.6" stroke="#4b5bb0" stroke-width="2.2" stroke-linecap="round"/>','<path d="M2.5 2.5Q13.5 2.5 13.5 13.5" fill="none" stroke="#3aa6b0" stroke-width="1.7"/><path d="M2.5 2.5 13.5 13.5" stroke="#3aa6b0" stroke-width=".9"/><path d="M4 12 11.8 4.2M11.8 4.2 9 4.4M11.8 4.2 11.6 7" fill="none" stroke="#3aa6b0" stroke-width="1.4" stroke-linecap="round"/>','<path d="M8 1.2 14.2 3.4V8c0 3.6-3.1 6-6.2 7C4.9 14 1.8 11.6 1.8 8V3.4Z" fill="#e08a1e"/><path d="M8.9 3.6 5.9 8.6H8L7.1 12.4 10.3 7.2H8.2Z" fill="#2a1a05"/>','<path d="M8.4 1.2c2.1 2.4 3.2 4.3 2.2 6.5-.6 1.4-1.8 2-2.7 2-1.6 0-2.6-1.2-2.5-2.7.1-1.4 1.3-2.1 1.5-3.5.6.8.8 1.4.8 2.2.8-1 1-2.6.7-4.5Z" fill="#e0483a"/><path d="M1.2 10.8H5l4.1 1.3 4.8-1.7c.9-.3 1.4.9.5 1.4l-4.8 2.6-5.6-.6H1.2Z" fill="#b8c0c4"/>','<path d="M7.6 1.4 8.3 3.7 10.6 4.4 8.3 5.1 7.6 7.4 6.9 5.1 4.6 4.4 6.9 3.7Z" fill="#3ec98a"/><circle cx="12" cy="2.6" r="1.1" fill="#3ec98a"/><circle cx="11.8" cy="7.4" r=".8" fill="#3ec98a"/><path d="M1.2 10.8H5l4.1 1.3 4.8-1.7c.9-.3 1.4.9.5 1.4l-4.8 2.6-5.6-.6H1.2Z" fill="#b8c0c4"/>'];
+const ric=p=>RI[p]?`<svg class="ric" viewBox="0 0 16 16" aria-hidden="true">${RI[p]}</svg>`:'';
+const rtag=p=>`${ric(p)}${RN[p]||('pos '+p)}`;
+
 const ROLEURL=['','carry','mid','offlane','support','hard-support'];
 function score(c){
   const meta=0.5*shr(c.wr-50,c.m)+0.5*(c.r-50)/10;let ct=0,sy=0;const det=[];
@@ -509,7 +519,7 @@ function cardLane(c){
   const L=LP[c.p];if(!L)return '';
   const al=st.al.filter(n=>L.a.includes(st.ps[n])).map(n=>[n,laneRow(c.S[idx[n]],st.ps[n])]).filter(([n,x])=>x);
   const en=st.en.filter(n=>L.e.includes(st.ps[n])).map(n=>[n,laneRow(c.M[idx[n]],st.ps[n])]).filter(([n,x])=>x);
-  const ttl=(n,x)=>esc(`${n} (pos ${x.r}): vantagem de lane aos 10 min ${sg(x.l)}% em ${x.m} jogos`);
+  const ttl=(n,x)=>esc(`${n} (${RN[x.r]}): vantagem de lane aos 10 min ${sg(x.l)}% em ${x.m} jogos`);
   let bad=[];
   const takenE=new Set(st.en.map(n=>st.ps[n])),openE=L.e.filter(p=>!takenE.has(p));
   if(openE.length&&st.en.length<5){
@@ -591,7 +601,7 @@ function render(){
 function itemHTML(r,i,mine){
   return `<div class="it ${mine?'mine':i===0?'first':''}">
     <div class="rk">${mine?'★':i+1}</div>
-    <div class="hrow">${pic(r.c.n)}<div><span class="hn">${esc(r.c.n)}</span>${mine?`<button type="button" class="me-x" data-me-x title="Tirar seu pick">Trocar</button>`:''}<span class="pos">pos ${r.c.p} · ${r.c.wr.toFixed(1)}% em ${r.c.m} jogos</span></div></div>
+    <div class="hrow">${pic(r.c.n)}<div><span class="hn">${esc(r.c.n)}</span>${mine?`<button type="button" class="me-x" data-me-x title="Tirar seu pick">Trocar</button>`:''}<span class="pos">${rtag(r.c.p)} · ${r.c.wr.toFixed(1)}% em ${r.c.m} jogos</span></div></div>
     <div class="sc ${cl(r.t)}">${sg(r.t)}<button type="button" class="bld" data-b="${esc(r.c.n+'@'+r.c.p)}" aria-expanded="${st.open===r.c.n+'@'+r.c.p}">Build</button></div>
     <div class="parts">${st.al.length||st.en.length?`<span>Vitória <b class="${cl(r.wc-50)}">${r.wc.toFixed(0)}%</b></span>`:''}<span>Meta <b class="${cl(r.meta)}">${sg(r.meta)}</b></span>${st.en.length?`<span>Counter <b class="${cl(r.ct)}">${sg(r.ct)}</b></span>`:''}${st.al.length?`<span>Sinergia <b class="${cl(r.sy)}">${sg(r.sy)}</b></span>`:''}${r.risk?`<span>Risco <b class="neg-v">${sg(r.risk)}</b></span>`:''}</div>
     ${cardLane(r.c)}
@@ -606,7 +616,7 @@ function meCard(){
   const op=C.filter(c=>c.n===st.me);
   if(!op.length)return `<div class="it mine"><div class="rk">★</div><div class="hrow">${pic(st.me)}<div><span class="hn">${esc(st.me)}</span><button type="button" class="me-x" data-me-x>Trocar</button><span class="pos">Ainda não tenho dados desse herói em nenhuma posição.</span></div></div><div></div></div>`;
   let c=op.find(c=>String(c.p)===st.pos),aviso='';
-  if(!c){c=op.sort((a,b)=>b.m-a.m)[0];aviso=`<div class="me-av">Sem dados de ${esc(st.me)} na posição escolhida; mostrando pos ${c.p}, onde ele é mais jogado.</div>`}
+  if(!c){c=op.sort((a,b)=>b.m-a.m)[0];aviso=`<div class="me-av">Sem dados de ${esc(st.me)} na posição escolhida; mostrando ${RN[c.p]}, onde ele é mais jogado.</div>`}
   const k=c.n+'@'+c.p;if(st.meOpen!==k){st.meOpen=k;st.open=k}
   return `<div class="me-h">Seu pick</div>${itemHTML(score(c),0,true).replace('<div class="parts">',aviso+'<div class="parts">')}<div class="me-h">Sugestões</div>`;
 }
@@ -636,7 +646,7 @@ document.addEventListener('click',e=>{
   const s=e.target.closest('.seg button');if(s){const p=s.dataset.p;st.pos=p;try{localStorage.setItem('d2s_pos',JSON.stringify(st.pos))}catch(e){}syncSeg();render();$('#q').focus()}
 });
 const rep=$('#rep');
-const ctxTxt=()=>{const pn=['','Carry','Mid','Offlane','Sup 4','Sup 5'];const f=a=>a.length?a.map(n=>st.ps[n]?`${n} (pos ${st.ps[n]})`:n).join(', '):'—';
+const ctxTxt=()=>{const pn=RN;const f=a=>a.length?a.map(n=>st.ps[n]?`${n} (${RN[st.ps[n]]})`:n).join(', '):'—';
   return `Posição: ${pn[+st.pos]||st.pos}\nInimigos: ${f(st.en)}\nAliados: ${f(st.al)}\nBanidos: ${f(st.ban)}${st.me?`\nMeu pick: ${st.me}`:''}\nDados: patch ${D?D.patch:'?'} de ${D?D.date:'?'}`};
 const repBody=()=>`${$('#rep-txt').value.trim()||'(sem descrição)'}\n\n---\n${ctxTxt()}`;
 const repSync=()=>{$('#rep-ctx').textContent='Vai junto:\n'+ctxTxt();const t=$('#rep-txt').value.trim();
