@@ -98,7 +98,7 @@ kbd{font:600 12px Barlow,sans-serif;border:1px solid var(--line);border-bottom-w
 .calc b{color:var(--ink);font-weight:600}
 .calc.keys{margin-top:10px}
 .calc.keys ul{margin-top:6px}
-.topb{display:flex;gap:8px}
+.topb{display:flex;gap:8px;flex-wrap:wrap}
 .topb button:hover{border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
 .topb button.on{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
 #tut,#rep{max-width:560px;width:calc(100% - 32px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px 20px;outline:none}
@@ -249,7 +249,7 @@ button:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-o
       <h1>PickCerto <span style="font-family:inherit;font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0">· do draft à build, tudo pra sua partida</span></h1>
       <div class="sub" id="meta">Carregando dados…</div>
     </div>
-    <div class="topb"><button id="help" type="button">Como usar</button><button id="bug" type="button">Reportar problema</button><button id="clear" type="button">Limpar draft</button></div>
+    <div class="topb"><button id="help" type="button">Como usar</button><button id="bug" type="button">Reportar problema</button><button id="share" type="button" title="Copia um link que abre este mesmo draft">Copiar link</button><button id="clear" type="button">Limpar draft</button></div>
   </div>
 
   <div class="grid">
@@ -363,7 +363,7 @@ fetch('dados.json').then(r=>r.json()).then(j=>{
   C=j.heroes.map(h=>({...h,M:parse(h.M),S:parse(h.S)}));
   $('#meta').textContent=`Patch ${j.patch} · ${j.mmr} MMR · atualizado em ${j.date.split('-').reverse().join('/')}`;
   if(j.aviso){const w=document.createElement('div');w.className='aviso';w.textContent=j.aviso;$('#meta').after(w)}
-  syncSeg();render();$('#q').focus();
+  lerLink();syncSeg();render();$('#q').focus();
   fetch('retratos.json').then(r=>r.json()).then(p=>{P=p;render()}).catch(()=>{});
   fetch('builds.json').then(r=>r.json()).then(b=>{BD=b;render()}).catch(()=>{BD={b:{},items:{}}});
   fetch('itens.json').then(r=>r.json()).then(p=>{IC=p;render()}).catch(()=>{});
@@ -625,6 +625,14 @@ function detCols(det){
     return `<div class="dc"><div class="dc-h">${tit}</div>${L.map(([l,v])=>{const n=l.slice(pre.length).replace(' s/ dados','');return `<div class="dc-r"><span>${pic(n,'s')}${esc(n)}</span><b class="${cl(v)}">${l.endsWith('s/ dados')?'s/ dados':sg(v)}</b></div>`}).join('')}</div>`};
   return `<div class="dcs">${col('vs ','Contra inimigos')}${col('c/ ','Com aliados')}</div>`;
 }
+function lerLink(){const h=location.hash.slice(1);if(!h.includes('='))return;let tem=false;
+  for(const par of h.split('&')){const [k,v]=par.split('=');if(!v)continue;
+    if(k==='p'&&/^[1-5]$/.test(v)){st.pos=v;continue}
+    if(k==='m'){const n=decodeURIComponent(v);if(n in idx){st.me=n;tem=true}continue}
+    const side={e:'en',a:'al',b:'ban'}[k];if(!side)continue;
+    for(const it of v.split(',')){const [nn,p]=it.split('~');const n=decodeURIComponent(nn);if(!(n in idx)||st.en.includes(n)||st.al.includes(n)||st.ban.includes(n))continue;
+      if(st[side].length>={en:5,al:4,ban:99}[side])continue;st[side].push(n);tem=true;if(side!=='ban')st.ps[n]=/^[1-5]$/.test(p)?+p:guessPos(n,side)}}
+  if(tem)try{localStorage.setItem('pc_tut','1')}catch(e){}}
 function syncSeg(){document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',st.pos.includes(b.dataset.p)))}
 
 $('#q').addEventListener('input',()=>{st.sel=0;drawSug()});
@@ -657,13 +665,20 @@ rep.addEventListener('click',e=>{if(e.target.closest('[data-rep-x]')||e.target==
 $('#rep-copy').addEventListener('click',async()=>{const b=$('#rep-copy');const txt='PickCerto - relato\n'+repBody();
   let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(_){}}
   b.textContent=ok?'Copiado! Agora é só colar na conversa':'Não consegui copiar; selecione o texto e copie';setTimeout(()=>b.textContent='Copiar relato',2500)});
+const PUB='https://pickcerto.github.io/pickcerto/';
+function linkDraft(){const f=a=>a.map(n=>encodeURIComponent(n)+(st.ps[n]?'~'+st.ps[n]:'')).join(',');const q=['p='+st.pos];
+  if(st.en.length)q.push('e='+f(st.en));if(st.al.length)q.push('a='+f(st.al));if(st.ban.length)q.push('b='+f(st.ban));if(st.me)q.push('m='+encodeURIComponent(st.me));
+  const base=/github\.io$/.test(location.hostname)?location.origin+location.pathname:PUB;return base+'#'+q.join('&')}
+$('#share').addEventListener('click',async()=>{const b=$('#share');const u=linkDraft();let ok=false;
+  try{await navigator.clipboard.writeText(u);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(_){}}
+  if(!ok)window.prompt('Copie o link:',u);else{b.textContent='Link copiado!';setTimeout(()=>b.textContent='Copiar link',2000)}});
 const tut=$('#tut');
 const openTut=()=>{try{tut.showModal()}catch(e){tut.setAttribute('open','')}};
 $('#help').addEventListener('click',openTut);
 document.querySelectorAll('.topb button').forEach(b=>b.addEventListener('click',()=>document.querySelectorAll('.topb button').forEach(x=>x.classList.toggle('on',x===b))));
 tut.addEventListener('click',e=>{if(e.target.closest('[data-tut-x]')||e.target===tut){tut.close();try{localStorage.setItem('pc_tut','1')}catch(_){}$('#q').focus()}});
 tut.addEventListener('close',()=>{try{localStorage.setItem('pc_tut','1')}catch(_){}});
-try{if(!localStorage.getItem('pc_tut'))setTimeout(openTut,300)}catch(e){}
+try{if(!localStorage.getItem('pc_tut')&&!location.hash.includes('='))setTimeout(openTut,300)}catch(e){}
 $('#clear').addEventListener('click',()=>{st.meta=false;st.en=[];st.al=[];st.ban=[];st.me=null;st.meOpen=null;st.open=null;st.ps={};$('#q').value='';render();$('#q').focus()});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}});
 }
