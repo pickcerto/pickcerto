@@ -80,6 +80,10 @@ kbd{font:600 12px Barlow,sans-serif;border:1px solid var(--line);border-bottom-w
 .foot{color:var(--mute);font-size:13px;margin-top:14px}
 .foot a{color:var(--mute)}
 #err{color:var(--dire)}
+.start{display:grid;gap:8px;justify-items:start;padding:22px 18px;border:1px dashed var(--line);border-radius:10px;background:#0a0d0f}
+.start b{font:700 19px "Barlow Condensed",sans-serif}
+.start span{color:var(--mute);font-size:14px}
+#show-meta{margin-top:6px;color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
 .keys b.t-go{color:var(--gold)}
 .calc summary{cursor:pointer;color:var(--mute);font-size:13px}
 .calc summary:hover{color:var(--ink)}
@@ -573,6 +577,11 @@ function render(){
   if(!D)return;
   drawWC();
   const u=used();
+  if(!st.en.length&&!st.al.length&&!st.ban.length&&!st.me&&!st.meta){
+    $('#rtitle').textContent='Melhores picks';
+    $('#list').innerHTML=`<div class="start"><b>Marque os heróis do draft para ver as sugestões.</b><span>Digite um herói na busca e marque como inimigo, aliado ou ban. A lista aparece e se ajusta a cada herói.</span><button type="button" id="show-meta">Vou pickar primeiro: ver os mais fortes do meta</button></div>`;
+    return;
+  }
   const pool=C.filter(c=>!u.has(c.n)&&st.pos.includes(String(c.p)));
   const R=pool.map(score).sort((a,b)=>b.t-a.t).slice(0,15);
   $('#rtitle').textContent=st.en.length||st.al.length?'Melhores picks para este draft':'Melhores picks agora (meta)';
@@ -621,6 +630,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('[data-a]');if(a){add(a.dataset.n,a.dataset.a);return}
   const cy=e.target.closest('[data-cy]');if(cy){const n=cy.dataset.cy;st.ps[n]=st.ps[n]%5+1;render();$('#q').focus();return}
   const r=e.target.closest('[data-rm]');if(r){const n=r.dataset.rm;for(const k of['en','al','ban'])st[k]=st[k].filter(x=>x!==n);render();$('#q').focus();return}
+  if(e.target.closest('#show-meta')){st.meta=true;render();return}
   const mx=e.target.closest('[data-me-x]');if(mx){st.me=null;st.meOpen=null;st.open=null;render();$('#q').focus();return}
   const bb=e.target.closest('[data-b]');if(bb){const k=bb.dataset.b;st.open=st.open===k?null:k;render();return}
   const s=e.target.closest('.seg button');if(s){const p=s.dataset.p;st.pos=p;try{localStorage.setItem('d2s_pos',JSON.stringify(st.pos))}catch(e){}syncSeg();render();$('#q').focus()}
@@ -643,7 +653,7 @@ $('#help').addEventListener('click',openTut);
 tut.addEventListener('click',e=>{if(e.target.closest('[data-tut-x]')||e.target===tut){tut.close();try{localStorage.setItem('pc_tut','1')}catch(_){}$('#q').focus()}});
 tut.addEventListener('close',()=>{try{localStorage.setItem('pc_tut','1')}catch(_){}});
 try{if(!localStorage.getItem('pc_tut'))setTimeout(openTut,300)}catch(e){}
-$('#clear').addEventListener('click',()=>{st.en=[];st.al=[];st.ban=[];st.me=null;st.meOpen=null;st.open=null;st.ps={};$('#q').value='';render();$('#q').focus()});
+$('#clear').addEventListener('click',()=>{st.meta=false;st.en=[];st.al=[];st.ban=[];st.me=null;st.meOpen=null;st.open=null;st.ps={};$('#q').value='';render();$('#q').focus()});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}});
 }
 </script>
