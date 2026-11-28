@@ -82,7 +82,9 @@ kbd{font:600 12px Barlow,sans-serif;border:1px solid var(--line);border-bottom-w
 #err{color:var(--dire)}
 .calc summary{cursor:pointer;color:var(--mute);font-size:13px}
 .calc summary:hover{color:var(--ink)}
-.calc p{margin:6px 0 0}
+.calc p{margin:8px 0 4px}
+.calc ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.calc b{color:var(--ink);font-weight:600}
 .topb{display:flex;gap:8px}
 #help{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
 #tut,#rep{max-width:560px;width:calc(100% - 32px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px 20px;outline:none}
@@ -275,7 +277,22 @@ button:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-o
       <div id="wc"></div>
       <div class="list" id="list"><div class="empty">Carregando…</div></div>
       <div class="foot">
-        <details class="calc"><summary>Como a nota é calculada</summary><p>Nota = meta (win rate e D2PT Rating do herói na posição) + counter (contra cada inimigo, na posição marcada) + sinergia (com cada aliado) + risco (os 2 piores counters que o inimigo ainda pode pegar nas posições abertas, com peso 0,25). Quem divide a lane com você conta 1,5x e soma a vantagem de lane aos 10 min. A linha "Lane" mostra essa vantagem aos 10 min com o seu parceiro e contra os inimigos da sua lane (e, se a lane inimiga ainda está aberta, quem seria difícil). Valores em pontos percentuais de win rate do site, reduzidos quando há poucas partidas.</p></details>
+        <details class="calc"><summary>Como a nota é calculada</summary>
+          <p>A nota soma quatro partes, em pontos de win rate:</p>
+          <ul>
+            <li><b>Meta</b>: quão forte o herói está no patch, nessa posição.</li>
+            <li><b>Counter</b>: como ele se sai contra cada inimigo marcado.</li>
+            <li><b>Sinergia</b>: como ele combina com cada aliado marcado.</li>
+            <li><b>Risco</b>: desconto pelos 2 piores counters que o inimigo ainda pode pegar.</li>
+          </ul>
+          <p>Detalhes:</p>
+          <ul>
+            <li>Quem joga na sua lane pesa mais (1,5x) e conta a vantagem de lane aos 10 min.</li>
+            <li><b>Lane aos 10 min</b> mostra essa vantagem com seu parceiro, contra os inimigos da lane e quem seria difícil se vier.</li>
+            <li><b>Vitória</b> é a chance estimada do seu time se você pegar esse herói.</li>
+            <li>Heróis com poucas partidas têm os valores reduzidos, para não exagerar.</li>
+          </ul>
+        </details>
         <span id="err"></span>
         <div style="margin-top:8px;font-size:12px">Estatísticas: Dota2ProTracker</div>
       </div>
