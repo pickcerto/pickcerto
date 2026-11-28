@@ -82,8 +82,8 @@ kbd{font:600 12px Barlow,sans-serif;border:1px solid var(--line);border-bottom-w
 #err{color:var(--dire)}
 .topb{display:flex;gap:8px}
 #help{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
-#tut{max-width:560px;width:calc(100% - 32px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
-#tut::backdrop{background:rgba(0,0,0,.6)}
+#tut,#rep{max-width:560px;width:calc(100% - 32px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px 20px;outline:none}
+#tut::backdrop,#rep::backdrop{background:rgba(0,0,0,.6)}
 .tut-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .tut-h h2{font:700 24px "Barlow Condensed",sans-serif;margin:0}
 .tut-x{min-height:32px;padding:2px 10px}
@@ -95,6 +95,14 @@ kbd{font:600 12px Barlow,sans-serif;border:1px solid var(--line);border-bottom-w
 .tut-l em{font-style:normal;font-weight:600}
 .t-en{color:var(--dire)}.t-al{color:var(--rad)}.t-go{color:var(--gold)}
 .tut-d{color:var(--mute);font-size:13px;margin:14px 0;padding-top:10px;border-top:1px solid var(--line)}
+.rep-p{color:var(--mute);font-size:14px;margin:10px 0}
+#rep-txt{width:100%;font:15px Barlow,sans-serif;background:#0a0d0f;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical}
+#rep-txt:focus{outline:none;border-color:var(--gold)}
+.rep-ctx{font-size:12.5px;color:var(--mute);margin:8px 0 12px;white-space:pre-wrap}
+.rep-b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.rep-gh{color:var(--gold);font-size:13.5px;font-weight:600;text-decoration:none;padding:8px 6px}
+.rep-n{font-size:12.5px;color:var(--mute);margin:10px 0 0}
+#bug{color:var(--mute)}
 .tut-ok{width:100%;background:var(--gold);color:#16130a;border-color:var(--gold)}
 .b-me{color:var(--gold)}
 .me-h{font:600 12px Barlow,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin:2px 0 -2px}
@@ -223,7 +231,7 @@ button:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-o
       <h1>PickCerto <span style="font-family:inherit;font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0">· do draft à build, tudo pra sua partida</span></h1>
       <div class="sub" id="meta">Carregando dados…</div>
     </div>
-    <div class="topb"><button id="help" type="button">Como usar</button><button id="clear" type="button">Limpar draft</button></div>
+    <div class="topb"><button id="help" type="button">Como usar</button><button id="bug" type="button">Reportar problema</button><button id="clear" type="button">Limpar draft</button></div>
   </div>
 
   <div class="grid">
@@ -271,6 +279,15 @@ button:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-o
     </div>
   </div>
 </div>
+
+<dialog id="rep" aria-labelledby="rep-t">
+  <div class="tut-h"><h2 id="rep-t">Reportar problema</h2><button type="button" class="tut-x" data-rep-x aria-label="Fechar">✕</button></div>
+  <p class="rep-p">Conte o que pareceu errado ou o que poderia melhorar. O draft que está marcado agora vai junto, para facilitar a correção.</p>
+  <textarea id="rep-txt" rows="5" placeholder="Ex.: sugeriu Blade Mail para o Terrorblade, mas ninguém faz esse item"></textarea>
+  <div class="rep-ctx" id="rep-ctx"></div>
+  <div class="rep-b"><button type="button" class="tut-ok" id="rep-copy">Copiar relato</button><a class="rep-gh" id="rep-gh" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+  <p class="rep-n" id="rep-n">Depois de copiar, cole no WhatsApp ou Discord de quem te passou o link. Se você tem conta no GitHub, pode enviar direto por lá.</p>
+</dialog>
 
 <dialog id="tut" aria-labelledby="tut-t">
   <div class="tut-h"><h2 id="tut-t">Como usar o PickCerto</h2><button type="button" class="tut-x" data-tut-x aria-label="Fechar">✕</button></div>
@@ -575,6 +592,18 @@ document.addEventListener('click',e=>{
   const bb=e.target.closest('[data-b]');if(bb){const k=bb.dataset.b;st.open=st.open===k?null:k;render();return}
   const s=e.target.closest('.seg button');if(s){const p=s.dataset.p;st.pos=p;try{localStorage.setItem('d2s_pos',JSON.stringify(st.pos))}catch(e){}syncSeg();render();$('#q').focus()}
 });
+const rep=$('#rep');
+const ctxTxt=()=>{const pn=['','Carry','Mid','Offlane','Sup 4','Sup 5'];const f=a=>a.length?a.map(n=>st.ps[n]?`${n} (pos ${st.ps[n]})`:n).join(', '):'—';
+  return `Posição: ${pn[+st.pos]||st.pos}\nInimigos: ${f(st.en)}\nAliados: ${f(st.al)}\nBanidos: ${f(st.ban)}${st.me?`\nMeu pick: ${st.me}`:''}\nDados: patch ${D?D.patch:'?'} de ${D?D.date:'?'}`};
+const repBody=()=>`${$('#rep-txt').value.trim()||'(sem descrição)'}\n\n---\n${ctxTxt()}`;
+const repSync=()=>{$('#rep-ctx').textContent='Vai junto:\n'+ctxTxt();const t=$('#rep-txt').value.trim();
+  $('#rep-gh').href='https://github.com/pickcerto/pickcerto/issues/new?title='+encodeURIComponent('Problema: '+(t.split('\n')[0].slice(0,60)||'relato'))+'&body='+encodeURIComponent(repBody())};
+$('#bug').addEventListener('click',()=>{repSync();try{rep.showModal()}catch(e){rep.setAttribute('open','')}$('#rep-txt').focus()});
+$('#rep-txt').addEventListener('input',repSync);
+rep.addEventListener('click',e=>{if(e.target.closest('[data-rep-x]')||e.target===rep)rep.close()});
+$('#rep-copy').addEventListener('click',async()=>{const b=$('#rep-copy');const txt='PickCerto - relato\n'+repBody();
+  let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(_){}}
+  b.textContent=ok?'Copiado! Agora é só colar na conversa':'Não consegui copiar; selecione o texto e copie';setTimeout(()=>b.textContent='Copiar relato',2500)});
 const tut=$('#tut');
 const openTut=()=>{try{tut.showModal()}catch(e){tut.setAttribute('open','')}};
 $('#help').addEventListener('click',openTut);
