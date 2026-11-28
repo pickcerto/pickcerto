@@ -80,19 +80,14 @@ kbd{font:600 12px Barlow,sans-serif;border:1px solid var(--line);border-bottom-w
 .foot{color:var(--mute);font-size:13px;margin-top:14px}
 .foot a{color:var(--mute)}
 #err{color:var(--dire)}
-.keys .kg{display:grid;grid-template-columns:auto auto auto auto;justify-content:start;gap:5px 10px;align-items:center}
-.keys .kg>span:nth-child(4n+2){margin-right:18px}
-.keys .kg>span:nth-child(odd){white-space:nowrap}
-.keys p{margin:8px 0 0}
-.keys b{font-weight:600;color:var(--ink)}
 .keys b.t-go{color:var(--gold)}
-@media(max-width:520px){.keys .kg{grid-template-columns:auto 1fr}}
-@media(hover:none) and (pointer:coarse){.keys .kg{display:none}.keys p{margin:0}}
 .calc summary{cursor:pointer;color:var(--mute);font-size:13px}
 .calc summary:hover{color:var(--ink)}
 .calc p{margin:8px 0 4px}
 .calc ul{margin:0;padding-left:18px;display:grid;gap:3px}
 .calc b{color:var(--ink);font-weight:600}
+.calc.keys{margin-top:10px}
+.calc.keys ul{margin-top:6px}
 .topb{display:flex;gap:8px}
 #help{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
 #tut,#rep{max-width:560px;width:calc(100% - 32px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px 20px;outline:none}
@@ -254,15 +249,17 @@ button:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-o
           <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Digite um herói (ex.: sven, am, wd)" aria-label="Buscar herói">
           <ul class="sug" id="sug"></ul>
         </div>
-        <div class="keys">
-          <div class="kg">
-            <span><kbd>Enter</kbd></span><span class="t-en">inimigo</span>
-            <span><kbd>Shift</kbd>+<kbd>Enter</kbd></span><span class="t-al">aliado</span>
-            <span><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span><span>ban</span>
-            <span><kbd>↑</kbd><kbd>↓</kbd></span><span>escolher na lista</span>
-          </div>
-          <p>Clique no herói marcado para tirar · em <b>pos</b> para trocar a posição · <b class="t-go">Meu</b> = seu herói, com a build</p>
-        </div>
+        <details class="calc keys"><summary>Atalhos e dicas</summary>
+          <ul>
+            <li><b>Enter</b>: marca como <span class="t-en">inimigo</span></li>
+            <li><b>Shift + Enter</b>: marca como <span class="t-al">aliado</span></li>
+            <li><b>Ctrl + Enter</b>: marca como ban</li>
+            <li><b>↑ ↓</b>: escolhe o herói na lista da busca</li>
+            <li>Clique no herói marcado para tirar ele</li>
+            <li>Clique em <b>pos</b> para trocar a posição dele</li>
+            <li><b class="t-go">Meu</b>: seu herói, fixo no topo com a build</li>
+          </ul>
+        </details>
 
         <div class="team">
           <h2><span class="en-t">Inimigos</span><small id="en-n">0/5</small></h2>
