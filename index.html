@@ -249,7 +249,7 @@ button:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-o
       <h1>PickCerto <span style="font-family:inherit;font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0">· do draft à build, tudo pra sua partida</span></h1>
       <div class="sub" id="meta">Carregando dados…</div>
     </div>
-    <div class="topb"><button id="help" type="button">Como usar</button><button id="bug" type="button">Reportar problema</button><button id="share" type="button" title="Copia um link que abre este mesmo draft">Copiar link</button><button id="clear" type="button">Limpar draft</button></div>
+    <div class="topb"><button id="help" type="button">Como usar</button><button id="bug" type="button">Reportar problema</button><button id="share" type="button" title="Copia um link que abre este mesmo draft">Compartilhar draft</button><button id="clear" type="button">Limpar draft</button></div>
   </div>
 
   <div class="grid">
@@ -671,7 +671,7 @@ function linkDraft(){const f=a=>a.map(n=>encodeURIComponent(n)+(st.ps[n]?'~'+st.
   const base=/github\.io$/.test(location.hostname)?location.origin+location.pathname:PUB;return base+'#'+q.join('&')}
 $('#share').addEventListener('click',async()=>{const b=$('#share');const u=linkDraft();let ok=false;
   try{await navigator.clipboard.writeText(u);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(_){}}
-  if(!ok)window.prompt('Copie o link:',u);else{b.textContent='Link copiado!';setTimeout(()=>b.textContent='Copiar link',2000)}});
+  if(!ok)window.prompt('Copie o link:',u);else{b.textContent='Link do draft copiado!';setTimeout(()=>b.textContent='Compartilhar draft',2000)}});
 const tut=$('#tut');
 const openTut=()=>{try{tut.showModal()}catch(e){tut.setAttribute('open','')}};
 $('#help').addEventListener('click',openTut);
